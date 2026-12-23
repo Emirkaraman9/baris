@@ -85,8 +85,8 @@
   <div class="pets" id="pets3"></div>
   <h1>Yaşasınnn! 💛</h1>
   <p class="sorry">Yarın saat <b id="chosen"></b> görüşüyoruz 🐾</p>
-  <p class="sorry" id="status">Haber uçuruluyor... 🐱</p>
-  <a id="wa" target="_blank" rel="noopener">WhatsApp'tan da yaz 💌</a>
+  <p class="sorry">Son bir adım: saati bana gönder 🐱</p>
+  <a id="wa" target="_blank" rel="noopener">WhatsApp'tan gönder 💌</a>
 </div>
 
 <script>
@@ -208,19 +208,13 @@ function hearts() {
   }
 }
 
-// SAAT seçimi ve haber gönderme
-const NTFY = 'https://ntfy.sh/baris-e4e6477e69602e1a';
-
+// SAAT seçimi
 function choose(saat) {
   document.getElementById('time').style.display = 'none';
   document.getElementById('done').style.display = 'block';
   document.getElementById('chosen').textContent = saat;
   const msg = 'Yarın geliyorum 💛 Saat ' + saat + ' olsun.';
   document.getElementById('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
-  const status = document.getElementById('status');
-  fetch(NTFY, { method: 'POST', body: msg })
-    .then(res => { if (!res.ok) throw 0; status.textContent = 'Saat ona ulaştı ✅'; })
-    .catch(() => { status.textContent = 'Haber gidemedi, aşağıdaki butondan yazar mısın? 🥺'; });
   hearts();
 }
 
